@@ -69,21 +69,6 @@ node node_modules/vite/bin/vite.js
 
 Сборка: `npm run build`
 
-## Публикация на GitHub
-
-1. Создайте **публичный** репозиторий на github.com/new (например, `resource-booking`).
-2. В папке проекта выполните:
-
-```bash
-git init
-git add .
-git commit -m "БрониРесурс: Vue Router + Vuex + Vuetify"
-git branch -M main
-git remote add origin https://github.com/ВАШ_ЛОГИН/resource-booking.git
-git push -u origin main
-```
-
-> Репозиторий должен быть **public**, иначе проверяющий не откроет ссылку.
 
 ## Структура
 
