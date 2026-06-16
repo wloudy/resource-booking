@@ -1,0 +1,483 @@
+/* ── Base ── */
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* ── Theme tokens ── */
+.theme-light {
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-card-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --header-border: rgba(0, 0, 0, 0.08);
+  --footer-bg: rgba(255, 255, 255, 0.88);
+  --nav-bg: rgba(0, 0, 0, 0.04);
+}
+
+.theme-dark {
+  --glass-bg: rgba(12, 18, 34, 0.95);
+  --glass-card-bg: rgba(22, 30, 50, 0.95);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --header-bg: rgba(12, 18, 34, 0.96);
+  --header-border: rgba(255, 255, 255, 0.1);
+  --footer-bg: rgba(12, 18, 34, 0.96);
+  --nav-bg: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+}
+
+.theme-dark .text-h5,
+.theme-dark .text-h6,
+.theme-dark .font-weight-bold {
+  color: var(--text-main) !important;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.theme-dark .text-medium-emphasis {
+  color: var(--text-muted) !important;
+}
+
+/* ── Background blobs ── */
+.bg-blob {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+  animation: blob-drift 20s ease-in-out infinite;
+}
+
+.theme-light .bg-blob { opacity: 0.45; }
+.theme-dark .bg-blob { opacity: 0.35; }
+
+.bg-blob--1 {
+  top: -10%;
+  right: -5%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.5) 0%, transparent 70%);
+}
+
+.bg-blob--2 {
+  bottom: 10%;
+  left: -6%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.4) 0%, transparent 70%);
+  animation-delay: -7s;
+}
+
+.bg-blob--3 {
+  top: 45%;
+  left: 40%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.3) 0%, transparent 70%);
+  animation-delay: -14s;
+}
+
+.theme-dark .bg-blob--1 { background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%); }
+.theme-dark .bg-blob--2 { background: radial-gradient(circle, rgba(34, 211, 238, 0.15) 0%, transparent 70%); }
+.theme-dark .bg-blob--3 { background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%); }
+
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -15px); }
+}
+
+/* ── Header ── */
+.app-header {
+  border-bottom: 1px solid var(--header-border) !important;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+.app-header .v-toolbar__content {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 72px !important;
+  max-width: 100% !important;
+  padding: 0 12px !important;
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 1320px;
+}
+
+.app-header__left,
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.app-header__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4361ee, #748ffc);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.theme-dark .app-header__logo {
+  background: linear-gradient(135deg, #6366f1, #8b9cff);
+}
+
+.app-header__title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--text-main);
+}
+
+.app-header--dark .app-header__title,
+.app-header--dark .app-header__brand {
+  color: #f1f5f9;
+}
+
+.app-header--dark .v-btn {
+  color: #e2e8f0 !important;
+}
+
+.app-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--nav-bg);
+  border: 1px solid var(--header-border);
+}
+
+.app-header__nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.theme-dark .app-header__nav-link {
+  color: #94a3b8;
+}
+
+.app-header__nav-link:hover {
+  color: var(--text-main);
+  background: rgba(128, 128, 128, 0.1);
+}
+
+.theme-dark .app-header__nav-link:hover {
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.app-header__nav-link--active {
+  color: #fff !important;
+  background: linear-gradient(135deg, #4361ee, #748ffc) !important;
+  box-shadow: 0 2px 10px rgba(67, 97, 238, 0.4);
+}
+
+.theme-dark .app-header__nav-link--active {
+  background: linear-gradient(135deg, #6366f1, #8b9cff) !important;
+  color: #fff !important;
+}
+
+.app-header__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.app-header__nav-link:not(.app-header__nav-link--active) .app-header__badge {
+  background: #4361ee;
+  color: #fff;
+}
+
+.app-header__cta {
+  font-weight: 700;
+}
+
+.theme-toggle-btn .v-icon {
+  transition: transform 0.4s ease;
+}
+
+.theme-toggle-btn:active .v-icon {
+  transform: rotate(180deg);
+}
+
+/* ── Main layout ── */
+.app-main {
+  position: relative;
+  z-index: 1;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+.app-background {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 16px;
+}
+
+/* ── Footer ── */
+.app-footer {
+  background: var(--footer-bg) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--header-border) !important;
+  color: var(--text-muted) !important;
+  font-size: 0.75rem;
+  z-index: 2;
+}
+
+.theme-dark .app-footer {
+  color: #64748b !important;
+}
+
+/* ── Glass cards ── */
+.glass-card.v-card {
+  background: var(--glass-card-bg) !important;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08) !important;
+  border-radius: 16px !important;
+  color: var(--text-main) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-dark .glass-card.v-card {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+.glass-card.v-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+}
+
+.theme-dark .glass-card.v-card:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55) !important;
+}
+
+.theme-dark .glass-card .v-card-title,
+.theme-dark .glass-card .v-list-item-title {
+  color: #f1f5f9 !important;
+}
+
+.theme-dark .glass-card .v-card-subtitle,
+.theme-dark .glass-card .v-list-item-subtitle {
+  color: #94a3b8 !important;
+}
+
+.theme-dark .glass-card .v-divider {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ── Drawer ── */
+.glass-drawer {
+  background: var(--glass-card-bg) !important;
+  backdrop-filter: blur(20px);
+}
+
+.theme-dark .glass-drawer .drawer-head,
+.theme-dark .glass-drawer .v-list-item-title {
+  color: #f1f5f9;
+}
+
+.drawer-item {
+  transition: transform 0.2s ease;
+}
+
+.drawer-item:hover {
+  transform: translateX(3px);
+}
+
+/* ── Calendar ── */
+.glass-date-picker {
+  width: 100%;
+}
+
+.glass-date-picker .v-date-picker {
+  width: 100%;
+  background: transparent !important;
+}
+
+.theme-dark .glass-date-picker .v-date-picker {
+  color: #f1f5f9;
+}
+
+.theme-dark .glass-date-picker .v-date-picker-controls .v-btn,
+.theme-dark .glass-date-picker .v-date-picker-month__day .v-btn {
+  color: #e2e8f0;
+}
+
+.theme-dark .glass-date-picker .v-date-picker-header__content,
+.theme-dark .glass-date-picker .v-date-picker-month__weekday {
+  color: #94a3b8;
+}
+
+.glass-date-picker .v-date-picker-month__day-btn {
+  width: 40px;
+  height: 40px;
+}
+
+/* ── Misc ── */
+.booking-slot {
+  border-left: 3px solid rgb(var(--v-theme-primary));
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.booking-slot:hover {
+  transform: translateX(3px);
+}
+
+.timeline-hour {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  min-width: 48px;
+  flex-shrink: 0;
+}
+
+.app-header__cta {
+  box-shadow: 0 2px 12px rgba(67, 97, 238, 0.35);
+}
+
+.theme-dark .app-header__cta {
+  color: #fff !important;
+}
+
+/* ── Booking list readability ── */
+.booking-title {
+  font-weight: 600 !important;
+  color: var(--text-main) !important;
+}
+
+.booking-subtitle {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+.theme-dark .booking-subtitle {
+  color: #94a3b8 !important;
+}
+
+.theme-dark .booking-title {
+  color: #f1f5f9 !important;
+}
+
+.bookings-day-card {
+  scroll-margin-bottom: 80px;
+}
+
+.booking-list-item {
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.booking-list-item:last-child {
+  border-bottom: none;
+}
+
+/* ── Schedule scroll area ── */
+.schedule-scroll {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.schedule-row {
+  min-height: 48px;
+}
+
+.theme-dark .schedule-row {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ── Dialogs (teleported outside v-app — need v-theme + html vars) ── */
+.v-theme--bookingLight .glass-card.v-card,
+html.theme-light .glass-card.v-card {
+  background: rgba(255, 255, 255, 0.97) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.15) !important;
+}
+
+.v-theme--bookingDark .glass-card.v-card,
+html.theme-dark .glass-card.v-card {
+  background: rgba(22, 30, 50, 0.98) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+.v-theme--bookingLight .glass-card .v-card-title {
+  color: #1e293b !important;
+}
+
+.v-theme--bookingDark .glass-card .v-card-title {
+  color: #f1f5f9 !important;
+}
+
+.v-theme--bookingLight .glass-card .v-field {
+  background: #f8fafc;
+}
+
+.v-theme--bookingLight .glass-card .v-field__input,
+.v-theme--bookingLight .glass-card .v-label,
+.v-theme--bookingLight .glass-card .v-field__outline {
+  color: #1e293b;
+}
+
+.v-theme--bookingLight .v-overlay__scrim {
+  background: rgba(15, 23, 42, 0.35) !important;
+}
+
+.v-theme--bookingDark .v-overlay__scrim {
+  background: rgba(0, 0, 0, 0.55) !important;
+}
